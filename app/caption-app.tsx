@@ -539,8 +539,8 @@ export default function CaptionApp() {
         <SidePanel onClose={() => setBoardOpen(false)} title="Leaderboard">
           <StarPanel star={star} loggedIn={!!user} daysLeft={now === null ? 7 : daysUntilMonday(now)} />
           <Rankboard peers={peers} />
-          <div>
-            <p className="text-sm font-medium">Top captions</p>
+          <section className="rounded-xl border border-ink/15 bg-white/70 p-4">
+            <h2 className="text-xs text-ink/60">Top captions</h2>
             <ol className="mt-2 grid gap-2">
               {rows
                 .filter((r) => feedIds.has(r.id))
@@ -559,7 +559,7 @@ export default function CaptionApp() {
             <Link href="/top" className="mt-2 inline-block text-xs underline">
               See all top captions
             </Link>
-          </div>
+          </section>
         </SidePanel>
       )}
       {freshCount > 0 && (
@@ -1115,7 +1115,7 @@ function SidePanel({ title, onClose, children }: { title: string; onClose: () =>
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={title}>
       <div className="lightbox absolute inset-0 bg-[#141414]/20" onClick={onClose} />
-      <aside className="panel-in absolute inset-y-0 right-0 flex w-[min(340px,88vw)] flex-col gap-7 overflow-y-auto bg-[#eef6fb] px-7 py-6">
+      <aside className="panel-in absolute inset-y-0 right-0 flex w-[min(340px,88vw)] flex-col gap-4 overflow-y-auto bg-[#eef6fb] px-6 py-6">
         <div className="flex items-center gap-3">
           <button onClick={onClose} className="text-sm underline">
             ← Back
@@ -1178,7 +1178,7 @@ function StarPanel({ star, loggedIn, daysLeft }: { star: Star | null; loggedIn: 
   const leader = star?.leader_name;
   const mineVotes = Number(star?.my_votes ?? 0);
   return (
-    <section>
+    <section className="rounded-xl border border-ink/15 bg-white/70 p-4">
       <h2 className="flex items-center gap-1.5 text-xs text-ink/60">
         ★ Star of the week
         <InfoTip text="Whoever votes the most from Monday to Sunday wins. They get a gold star by their name for a week and 5 bonus crowns." />
@@ -1201,7 +1201,7 @@ function StarPanel({ star, loggedIn, daysLeft }: { star: Star | null; loggedIn: 
 
 function Rankboard({ peers }: { peers: Peer[] }) {
   return (
-    <section>
+    <section className="rounded-xl border border-ink/15 bg-white/70 p-4">
       <h2 className="text-xs text-ink/60">Rankboard</h2>
       {peers.length === 0 ? (
         <p className="mt-1 text-sm">No one yet.</p>

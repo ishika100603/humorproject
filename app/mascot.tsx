@@ -66,7 +66,7 @@ export default function Mascot({ onThrow, onHelp }: { onThrow: () => void; onHel
         <button
           onClick={onHelp}
           aria-label="How it works"
-          className="group fixed z-50 flex h-6 w-6 items-center justify-center rounded-full border border-[#141414] bg-white text-xs text-[#141414] shadow-sm hover:bg-[#141414] hover:text-white"
+          className="group fixed z-40 flex h-6 w-6 items-center justify-center rounded-full border border-[#141414] bg-white text-xs text-[#141414] shadow-sm hover:bg-[#141414] hover:text-white"
           style={{ left: "calc(100% - 120px)", top: "calc(100% - 108px)" }}
         >
           <span className="font-serif italic">i</span>
