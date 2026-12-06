@@ -125,12 +125,6 @@ function formatCountdown(ms: number) {
   return h > 0 ? `${h}h ${m}m` : `${m}m`;
 }
 
-function daysUntilMonday(now: number) {
-  const d = nyDay(new Date(now)).getUTCDay();
-  const n = (8 - d) % 7;
-  return n === 0 ? 7 : n;
-}
-
 function readLocalSeen(key: string): number[] {
   try {
     return JSON.parse(localStorage.getItem(key) ?? "[]");
@@ -537,7 +531,7 @@ export default function CaptionApp() {
       {tutorial && <Tutorial onClose={closeTutorial} />}
       {boardOpen && (
         <SidePanel onClose={() => setBoardOpen(false)} title="Leaderboard">
-          <StarPanel star={star} loggedIn={!!user} daysLeft={now === null ? 7 : daysUntilMonday(now)} />
+          <StarPanel star={star} />
           <Rankboard peers={peers} />
           <section className="rounded-xl border border-ink/15 bg-white/70 p-4">
             <h2 className="text-xs text-ink/60">Top captions</h2>
@@ -1174,9 +1168,7 @@ function CrownsPanel({ mine, loggedIn }: { mine: MyPoints | null; loggedIn: bool
   );
 }
 
-function StarPanel({ star, loggedIn, daysLeft }: { star: Star | null; loggedIn: boolean; daysLeft: number }) {
-  const leader = star?.leader_name;
-  const mineVotes = Number(star?.my_votes ?? 0);
+function StarPanel({ star }: { star: Star | null }) {
   return (
     <section className="rounded-xl border border-ink/15 bg-white/70 p-4">
       <h2 className="flex items-center gap-1.5 text-xs text-ink/60">
@@ -1186,15 +1178,11 @@ function StarPanel({ star, loggedIn, daysLeft }: { star: Star | null; loggedIn: 
       {star?.star_names ? (
         <p className="mt-1 text-sm">
           <span className="text-base">{star.star_names}</span>
-          <span className="text-ink/60"> · {Number(star.star_votes)} votes last week</span>
+          <span className="text-ink/60"> · {Number(star.star_votes)} votes</span>
         </p>
       ) : (
         <p className="mt-1 text-sm">No one yet.</p>
       )}
-      <p className="mt-2 text-xs text-ink/70">
-        {leader ? `This week: ${leader}, ${Number(star?.leader_votes)} votes.` : "No votes yet this week."}
-        {loggedIn ? ` You have ${mineVotes}.` : ""} {daysLeft} {daysLeft === 1 ? "day" : "days"} left.
-      </p>
     </section>
   );
 }
