@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 14 changes: Flavor Scorecard and video</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;background:#fff;color:#16181d;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){body{background:#121316;color:#e8e9ec}th{background:#1d1f24!important}td,th{border-color:#2c2f36!important}.mut{color:#a3a7b0!important}a{color:#8db4ff}}
+main{max-width:980px;margin:0 auto;padding:40px max(5vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px}
+h2{font-size:24px;margin:40px 0 8px}
+.mut{color:#5b606b;margin:0 0 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #e3e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f5f6f8;font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+ul{padding-left:20px}
+</style></head><body><main>
+<h1>Week 14 changes: Flavor Scorecard and video</h1>
+<p class="mut">Ishika Agrawal · Dec 7, 2026 · Changes since my last submission</p>
+
+<h2>Semester project: Flavor Scorecard</h2>
+<p>The site is cleaner and easier to find your way around. Search now finds flavors, sign-in requires a password, and the scorecard shows every flavor. The Matrix colours and theme are unchanged.</p>
+<ul>
+<li><b>Live app:</b> <a href="https://toosoon-flavor-scorecard.vercel.app">toosoon-flavor-scorecard.vercel.app</a></li>
+<li><b>PM sign-in:</b> knw2135@columbia.edu, password Scorecard-Demo-2026!</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Area</th><th>Last submission</th><th>Now</th></tr>
+<tr><td>Top bar</td><td>Site name, a search box that only found page names, time zone picker, three theme buttons, notifications and app switcher</td><td>Site name plus two links, Flavors and Flavor Scorecard, with the current page highlighted. Search finds flavors as well as pages. Time zone and theme sit in one settings menu. Notifications, app switcher and Log out stay on the right.</td></tr>
+<tr><td>Alignment</td><td>Top bar text and page text started at different left edges</td><td>On every page, the top bar's text lines up with the page's own text, left and right</td></tr>
+<tr><td>Font</td><td>Arial</td><td>Inter, which reads more clearly at the small sizes the tables use</td></tr>
+<tr><td>Home page layout</td><td>Three columns side by side: a left sidebar, the flavor list and the tool list, with nothing separating them</td><td>A "Humor flavors" title, then two boxed panels, flavors on the left and tools on the right. The sidebar's tools moved into the tools panel under "Other tools".</td></tr>
+<tr><td>Descriptions</td><td>Grey subtitles under every title and every tool</td><td>An "i" button that shows the description on hover. In the tools panel, every "i" sits in one column to the left of its title.</td></tr>
+<tr><td>Flavor list</td><td>Scrollbar on the right on a white strip, and emoji badges for flavor type, the picture emoji showing as a broken box on Windows</td><td>Scrollbar on the left with no white strip, and drawn icons for image-first and text-first</td></tr>
+<tr><td>Flavor search</td><td>Exact text only, so "lifecycle test" and "terrylin" found nothing; the last search was remembered and could hide flavors</td><td>Hyphens and spaces ignored, every typed word must match, and near misses allowed. "lifecycle test", "terrylin" and "giga chad" all find their flavors. Each visit starts with an empty search.</td></tr>
+<tr><td>Flavor Scorecard</td><td>12 flavors by default (200+ votes, test flavors hidden), a description and "how to read" text above the table, numbers left-aligned</td><td>Every flavor by default, with flavors that have no votes yet at the bottom. A search box, a "Hide test flavors" option, the description and how-to-read in an "i" by the title, and numbers right-aligned.</td></tr>
+<tr><td>Scorecard ratings</td><td>👍 rate shown both with and without suspicious voters</td><td>One 👍 rate based on every vote</td></tr>
+<tr><td>Sign-in</td><td>A remembered sign-in let anyone on that browser in without a password; errors were technical</td><td>Each sign-in lasts 8 hours, then asks for the password again. Labelled email and password fields, and plain error messages: wrong password, account not confirmed, or database waking up.</td></tr>
+</table></div>
+<p><b>Also in the caption app:</b> Star of the week now reads "Jordan · 58 votes". It no longer has the extra line "This week: Jordan, 58 votes. You have 40. 6 days left", or the words "last week".</p>
+
+<h2>Video: At 116 &amp; Broadway, iteration 3</h2>
+<p>The video still uses my own recorded voice. What's on screen now follows the narration, and the sound is cleaner. <a href="/video/iteration-3.html">Watch the video</a>.</p>
+<div class="scroll"><table>
+<tr><th>Area</th><th>Iteration 2</th><th>Iteration 3</th></tr>
+<tr><td>Order</td><td>The "Riya's view" title card opened the video</td><td>The video opens on my introduction. The "Riya's view" card comes after it, just before Riya signs in.</td></tr>
+<tr><td>Timing</td><td>Highlights ran 1–2 seconds behind the narration, at the start and while the AI wrote captions</td><td>Each highlight appears on the sentence that names it. The jokes appear as I mention them, and the captions arrive as I say "each one gets its own card".</td></tr>
+<tr><td>Leaderboard</td><td>The leaderboard opened without a highlight</td><td>The leaderboard icon in the top bar is highlighted before it opens, so viewers see where to click</td></tr>
+<tr><td>Highlights</td><td>The "This week" and crowns boxes stayed put and drifted out of place when the page scrolled</td><td>Highlight boxes move with the page and disappear when their item scrolls off screen</td></tr>
+<tr><td>Audio</td><td>A glitch before each clip, and a beep while posting a photo</td><td>Noise before each clip trimmed, the clicks removed, and quiet last words ("right now", "every caption") brought up to the same volume as the rest</td></tr>
+<tr><td>Music</td><td>None</td><td>Soft background music that dips under my voice</td></tr>
+<tr><td>Vote numbers</td><td>The numbers on screen didn't match the narration</td><td>The note shows +32 and the second caption 11 votes, as I say in the video</td></tr>
+<tr><td>Star of the week</td><td>Extra line "This week: Jordan, 58 votes. You have 40. 6 days left", and "last week" in the sidebar</td><td>Removed from the app, so it's gone from the video too</td></tr>
+</table></div>
+</main></body></html>
